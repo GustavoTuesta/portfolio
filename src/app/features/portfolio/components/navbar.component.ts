@@ -15,10 +15,10 @@ import { NavItem } from '../../../core/data/portfolio.models';
         <a
           href="#inicio"
           (click)="closeMenu()"
-          class="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors duration-200 hover:text-accent-300"
+          class="inline-flex min-h-11 items-center text-base font-normal text-ink transition-colors duration-200 hover:text-accent-300 sm:text-lg"
           aria-label="Gustavo Tuesta, volver al inicio"
         >
-          <span class="tracking-tight">{{ brandName() }}</span>
+          <span class="uppercase tracking-tight">{{ brandName() }}</span>
         </a>
 
         <nav class="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
@@ -43,7 +43,7 @@ import { NavItem } from '../../../core/data/portfolio.models';
           class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg bg-transparent text-ink transition-all duration-200 active:scale-[0.98] md:hidden"
         >
           @if (mobileMenuOpen()) {
-            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <svg class="h-6 w-6" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path
                 d="M5 5L15 15M15 5L5 15"
                 stroke="currentColor"
@@ -52,7 +52,7 @@ import { NavItem } from '../../../core/data/portfolio.models';
               />
             </svg>
           } @else {
-            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <svg class="h-6 w-6" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path
                 d="M3.5 6H16.5M3.5 10H16.5M3.5 14H16.5"
                 stroke="currentColor"
