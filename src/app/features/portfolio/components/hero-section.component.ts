@@ -67,68 +67,124 @@ import { HeroContent, SocialLink } from '../../../core/data/portfolio.models';
           {{ hero().summary }}
         </p>
 
-        <div class="max-w-3xl">
-
-          <div
-            class="animate-hero-enter-delay-2 mt-8 flex flex-wrap items-center justify-center gap-3 sm:justify-start"
+        <div class="animate-hero-enter-delay-2 mx-auto mt-8 flex max-w-2xl flex-col gap-3">
+          <a
+            [href]="hero().primaryCtaHref"
+            class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-semibold text-accent-contrast transition-all duration-200 ease-out hover:bg-accent-400 active:scale-[0.98]"
           >
+            <span>{{ hero().primaryCtaLabel }}</span>
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+
+          @if (hero().cvUrl; as cvUrl) {
             <a
-              [href]="hero().primaryCtaHref"
-              class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-lavender px-5 py-2.5 text-sm font-semibold text-accent-contrast transition-all duration-200 ease-out hover:bg-lavender-hover active:scale-[0.98]"
+              [href]="cvUrl"
+              download
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-transparent px-5 py-3 text-sm font-medium text-ink transition-all duration-200 ease-out hover:border-white/[0.28] hover:bg-surface active:scale-[0.98]"
             >
-              <span>{{ hero().primaryCtaLabel }}</span>
               <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
-                  d="M4.5 10H15.5M11 5.5L15.5 10L11 14.5"
+                  d="M6 2.5h5.5L15 6v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z"
                   stroke="currentColor"
-                  stroke-width="1.75"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M10 8.5v5m0 0-2-2m2 2 2-2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
               </svg>
+              <span>{{ hero().cvDownloadLabel }}</span>
             </a>
+          } @else {
+            <a
+              [href]="hero().cvRequestMailto"
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-transparent px-5 py-3 text-sm font-medium text-ink transition-all duration-200 ease-out hover:border-white/[0.28] hover:bg-surface active:scale-[0.98]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M6 2.5h5.5L15 6v11.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M10 8.5v5m0 0-2-2m2 2 2-2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>{{ hero().cvRequestLabel }}</span>
+            </a>
+          }
 
-            @if (hero().cvUrl; as cvUrl) {
+          <div class="flex items-center justify-center gap-4 pt-1">
+            @for (social of socialLinks(); track social.id) {
               <a
-                [href]="cvUrl"
-                download
-                class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-all duration-200 ease-out hover:border-white/[0.24] hover:bg-surface-hover active:scale-[0.98]"
+                [href]="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="
+                  social.label + ' de Gustavo Tuesta (se abre en una nueva pestaña)'
+                "
+                class="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-muted transition-colors duration-200 hover:text-ink"
               >
-                <span>{{ hero().cvDownloadLabel }}</span>
-              </a>
-            } @else {
-              <a
-                [href]="hero().cvRequestMailto"
-                class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-all duration-200 ease-out hover:border-white/[0.24] hover:bg-surface-hover active:scale-[0.98]"
-              >
-                <span>{{ hero().cvRequestLabel }}</span>
-              </a>
-            }
-
-            <div class="flex items-center gap-2 sm:ml-2">
-              @for (social of socialLinks(); track social.id) {
-                <a
-                  [href]="social.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  [attr.aria-label]="
-                    social.label + ' de Gustavo Tuesta (se abre en una nueva pestaña)'
-                  "
-                  class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.08] bg-transparent px-3.5 py-2.5 text-sm text-ink-muted transition-all duration-200 ease-out hover:border-white/[0.18] hover:bg-surface hover:text-ink active:scale-[0.98]"
-                >
-                  <span>{{ social.label }}</span>
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                @if (social.id === 'linkedin') {
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect
+                      x="2.5"
+                      y="2.5"
+                      width="15"
+                      height="15"
+                      rx="3"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
                     <path
-                      d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                      d="M6.5 9v5M6.5 6.5v.01M9.5 14V9m0 1.8c0-1 .8-1.8 1.8-1.8s1.7.8 1.7 1.8V14"
                       stroke="currentColor"
                       stroke-width="1.4"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     />
                   </svg>
-                </a>
+                } @else {
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M10 2.5a7.5 7.5 0 0 0-2.37 14.61c.38.07.52-.16.52-.36v-1.27c-2.1.46-2.54-1.01-2.54-1.01-.34-.87-.84-1.1-.84-1.1-.69-.47.05-.46.05-.46.76.05 1.16.78 1.16.78.68 1.16 1.77.82 2.2.63.07-.49.26-.82.48-1.01-1.68-.19-3.44-.84-3.44-3.73 0-.82.3-1.5.78-2.02-.08-.19-.34-.96.07-2 0 0 .64-.2 2.08.77a7.2 7.2 0 0 1 3.78 0c1.44-.97 2.08-.77 2.08-.77.41 1.04.15 1.81.07 2 .49.52.78 1.2.78 2.02 0 2.9-1.77 3.54-3.45 3.72.27.24.51.7.51 1.42v2.1c0 .2.14.44.52.36A7.5 7.5 0 0 0 10 2.5Z"
+                    />
+                  </svg>
+                }
+                <span>{{ social.label }}</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              @if (!$last) {
+                <span class="h-4 w-px bg-white/[0.14]" aria-hidden="true"></span>
               }
-            </div>
+            }
           </div>
         </div>
       </div>
