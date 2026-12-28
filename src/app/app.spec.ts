@@ -123,6 +123,9 @@ describe('App', () => {
     const githubLink = contactSection?.querySelector<HTMLAnchorElement>(
       'a[href="https://github.com/GustavoTuesta"]',
     );
+    const instagramLink = contactSection?.querySelector<HTMLAnchorElement>(
+      'a[href="https://www.instagram.com/gustavo_tuesta/"]',
+    );
 
     expect(linkedinLink).toBeTruthy();
     expect(linkedinLink?.getAttribute('target')).toBe('_blank');
@@ -131,6 +134,10 @@ describe('App', () => {
     expect(githubLink).toBeTruthy();
     expect(githubLink?.getAttribute('target')).toBe('_blank');
     expect(githubLink?.getAttribute('rel')).toBe('noopener noreferrer');
+
+    expect(instagramLink).toBeTruthy();
+    expect(instagramLink?.getAttribute('target')).toBe('_blank');
+    expect(instagramLink?.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
   it('should toggle mobile reversible project card on press', async () => {

@@ -131,7 +131,7 @@ import { HeroContent, SocialLink } from '../../../core/data/portfolio.models';
             </a>
           }
 
-          <div class="flex items-center justify-center gap-4 pt-1">
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1">
             @for (social of socialLinks(); track social.id) {
               <a
                 [href]="social.url"
@@ -160,6 +160,20 @@ import { HeroContent, SocialLink } from '../../../core/data/portfolio.models';
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     />
+                  </svg>
+                } @else if (social.id === 'instagram') {
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect
+                      x="2.5"
+                      y="2.5"
+                      width="15"
+                      height="15"
+                      rx="4"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
+                    <circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.4" />
+                    <circle cx="14.2" cy="5.8" r="0.9" fill="currentColor" />
                   </svg>
                 } @else {
                   <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

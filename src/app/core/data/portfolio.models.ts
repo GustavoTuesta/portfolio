@@ -84,7 +84,7 @@ export interface AboutContent {
 }
 
 export interface SocialLink {
-  readonly id: 'linkedin' | 'github';
+  readonly id: 'linkedin' | 'github' | 'instagram';
   readonly label: string;
   readonly url: string;
   readonly handle: string;

@@ -228,6 +228,12 @@ export const PORTFOLIO_DATA: PortfolioData = {
         url: 'https://github.com/GustavoTuesta',
         handle: 'github.com/GustavoTuesta',
       },
+      {
+        id: 'instagram',
+        label: 'Instagram',
+        url: 'https://www.instagram.com/gustavo_tuesta/',
+        handle: '@gustavo_tuesta',
+      },
     ],
   },
 };
