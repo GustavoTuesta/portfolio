@@ -49,7 +49,7 @@ export interface ProjectItem {
   readonly id: string;
   readonly name: string;
   readonly subtitle: string;
-  readonly badge: string;
+  readonly badge?: string;
   readonly imageUrl?: string;
   readonly imageAlt?: string;
   readonly problem: string;

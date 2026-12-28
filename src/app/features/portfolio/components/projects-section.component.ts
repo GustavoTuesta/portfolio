@@ -8,7 +8,7 @@ import { SofiArchitectureDiagramComponent } from '../../../shared/ui/sofi-archit
   imports: [SectionHeaderComponent, SofiArchitectureDiagramComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="proyectos" class="scroll-mt-20 border-t border-white/[0.07] py-20 sm:py-24">
+    <section id="proyectos" class="scroll-mt-20 py-20 sm:py-24">
       <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <app-section-header
           index="01"
@@ -36,12 +36,14 @@ import { SofiArchitectureDiagramComponent } from '../../../shared/ui/sofi-archit
                   class="backface-hidden col-start-1 row-start-1 flex min-h-[360px] w-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-surface/80 p-5 text-left transition-colors duration-200 active:scale-[0.99]"
                 >
                   <div>
-                    <span
-                      class="inline-flex items-center rounded-md border border-accent-500/25 bg-accent-500/10 px-2.5 py-1 font-mono text-xs text-accent-300"
-                    >
-                      {{ project.badge }}
-                    </span>
-                    <h3 class="mt-3 text-2xl font-semibold tracking-tight text-ink">
+                    @if (project.badge; as badge) {
+                      <span
+                        class="mb-3 inline-flex items-center rounded-md border border-accent-500/25 bg-accent-500/10 px-2.5 py-1 font-mono text-xs text-accent-300"
+                      >
+                        {{ badge }}
+                      </span>
+                    }
+                    <h3 class="text-2xl font-semibold tracking-tight text-ink">
                       {{ project.name }}
                       <span class="mt-1 block text-sm font-normal text-ink-muted">
                         {{ project.subtitle }}
@@ -344,12 +346,14 @@ import { SofiArchitectureDiagramComponent } from '../../../shared/ui/sofi-archit
             >
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <span
-                    class="inline-flex items-center rounded-md border border-accent-500/25 bg-accent-500/10 px-2.5 py-1 font-mono text-xs text-accent-300"
-                  >
-                    {{ project.badge }}
-                  </span>
-                  <h3 class="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                  @if (project.badge; as badge) {
+                    <span
+                      class="mb-3 inline-flex items-center rounded-md border border-accent-500/25 bg-accent-500/10 px-2.5 py-1 font-mono text-xs text-accent-300"
+                    >
+                      {{ badge }}
+                    </span>
+                  }
+                  <h3 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     {{ project.name }}
                     <span class="block text-base font-normal text-ink-muted sm:mt-1 sm:text-lg">
                       {{ project.subtitle }}

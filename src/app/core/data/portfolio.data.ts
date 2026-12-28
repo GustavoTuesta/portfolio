@@ -29,7 +29,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     primaryCtaHref: '#proyectos',
     cvUrl: CV_URL,
     cvDownloadLabel: 'Descargar CV',
-    cvRequestLabel: 'Solicitar CV',
+    cvRequestLabel: 'Descargar CV',
     cvRequestMailto: CV_REQUEST_MAILTO,
     metadata: [
       { label: 'Ubicación', value: 'Lima, Perú' },
@@ -77,7 +77,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
       id: 'sofi-attendance-supervision-system',
       name: 'SOFI',
       subtitle: 'Sistema de Gestión de Asistencia y Supervisión',
-      badge: 'Caso de estudio principal · Código privado',
       problem:
         'La gestión de asistencia, el control de presencia en salas de trabajo y la evaluación de horas de los practicantes dependían de seguimiento manual propenso a errores y demoras.',
       solution:
@@ -213,7 +212,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     email: CONTACT_EMAIL,
     cvUrl: CV_URL,
     cvDownloadLabel: 'Descargar CV',
-    cvRequestLabel: 'Solicitar CV',
+    cvRequestLabel: 'Descargar CV',
     cvRequestMailto: CV_REQUEST_MAILTO,
     socialLinks: [
       {
