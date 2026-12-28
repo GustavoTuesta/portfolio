@@ -8,7 +8,7 @@ import { SectionHeaderComponent } from '../../../shared/ui/section-header.compon
   imports: [SectionHeaderComponent, CopyEmailButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contacto" class="scroll-mt-20 border-t border-white/[0.07] py-20 sm:py-24">
+    <section id="contacto" class="scroll-mt-20 py-20 sm:py-24">
       <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <app-section-header
           index="05"

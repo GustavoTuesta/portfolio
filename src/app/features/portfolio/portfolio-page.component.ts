@@ -45,13 +45,10 @@ import { StackSectionComponent } from './components/stack-section.component';
 
       <footer class="border-t border-white/[0.07] py-8">
         <div
-          class="flex w-full flex-col items-start justify-between gap-3 px-5 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
+          class="flex w-full items-center justify-center px-5 text-center text-xs text-ink-muted sm:px-8 lg:px-12 xl:px-16 2xl:px-20"
         >
           <p class="tabular-nums">
             © {{ currentYear }} {{ portfolio.hero.name }} · {{ portfolio.hero.location }}
-          </p>
-          <p class="font-mono text-[11px] text-ink-muted">
-            Desarrollado con Angular y Tailwind CSS
           </p>
         </div>
       </footer>
